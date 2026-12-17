@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku as a constraint problem: AC-3 and backtracking</title>
+  <meta name="description" content="Watch AC-3 cross out a Sudoku's pencil marks, then backtracking guess the rest.">
+  <meta name="theme-color" content="#e9eee3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Sudoku, solved as a constraint problem</h1>
+      <p class="lede">Every blank starts with all nine digits pencilled in. AC-3 crosses out any digit a settled neighbour in the same row, column or box already uses, until nothing more can go. Backtracking guesses whatever is left.</p>
+    </header>
+
+    <section class="controls" aria-label="Controls">
+      <div class="puzzles" role="group" aria-label="Puzzle">
+        <button type="button" data-puzzle="easy" aria-pressed="true">Easy</button>
+        <button type="button" data-puzzle="medium" aria-pressed="false">Medium</button>
+        <button type="button" data-puzzle="hard" aria-pressed="false">Hard</button>
+      </div>
+      <p class="about" id="about"></p>
+
+      <div class="actions">
+        <button type="button" id="run" class="primary">Solve</button>
+        <button type="button" id="skip">Skip to the end</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="results" aria-label="Progress">
+      <ol class="stages">
+        <li id="stage-ac3">
+          <h2>AC-3 crosses out</h2>
+          <dl>
+            <div><dt>Pencil marks crossed out</dt><dd id="struck">0</dd></div>
+            <div><dt>Cells settled</dt><dd id="settled">0</dd></div>
+          </dl>
+        </li>
+        <li id="stage-bt">
+          <h2>Backtracking guesses</h2>
+          <dl>
+            <div><dt>Guesses</dt><dd id="placed">0</dd></div>
+            <div><dt>Guesses taken back</dt><dd id="undone">0</dd></div>
+          </dl>
+        </li>
+      </ol>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <p class="credit">This is the solver from <a href="https://github.com/nakulpatel0306/sudoku-csp-algorithm">sudoku-csp-algorithm</a>, ported from Python to run in your browser. It takes the same steps as the original and counts them.</p>
+    </section>
+
+    <section class="sheet" aria-label="Sudoku grid">
+      <div class="grid" id="grid"></div>
+      <p class="key">
+        <span><b class="k-given">5</b> given</span>
+        <span><b class="k-settled">5</b> settled by AC-3</span>
+        <span><b class="k-guess">5</b> guessed</span>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
